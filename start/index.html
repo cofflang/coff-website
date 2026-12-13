@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>coff · getting started</title>
-<meta name="description" content="how to bootstrap coff and smed from source and compile a first c0 program.">
+<meta name="description" content="how to bootstrap coff and smed from source and compile a first coff program.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -21,11 +21,9 @@
 <li><a href="../releases/index.html">releases</a>
 </li>
 <li class="group">reference</li>
-<li><a href="../language/index.html">the c0 language</a>
+<li><a href="../language/index.html">the coff language</a>
 </li>
-<li><a href="../compiler/index.html">the compiler</a>
-</li>
-<li><a href="../smed/index.html">smed, assembler and linker</a>
+<li><a href="../smed/index.html">assembler and linker</a>
 </li>
 </ul>
 <p class="side-foot">written by <a href="https://tavro.se">tavro</a><br>part of <a href="https://cofflang.github.io/moonshot-website/">moonshot</a><br>source on <a href="https://github.com/cofflang/coff">github</a></p>
@@ -34,6 +32,7 @@
 <main class="page">
 <p class="crumb"><a href="../index.html">coff</a> / start</p>
 <h1>getting started</h1>
+<img class="perch perch-right" src="../crow/look.svg" alt="" width="84" height="84">
 <h2 id="what-you-need"><span class="num">1</span>what you need</h2>
 <p>
   linux on x86-64, bash for the scripts and, for the very first build only, a
@@ -45,6 +44,7 @@
 <pre><code>git clone https://github.com/cofflang/coff.git
 cd coff</code></pre>
 
+<img class="perch perch-left" src="../crow/twig.svg" alt="" width="84" height="84">
 <h2 id="building"><span class="num">2</span>building</h2>
 <p>
   the build happens in four steps. each one uses what the step before it made.
@@ -52,7 +52,7 @@ cd coff</code></pre>
 <pre><code># 1. the seed compiler, in plain C
 tcc -o coff0 coff0.c
 
-# 2. the real compiler, written in c0, built by the seed
+# 2. the real compiler, written in coff, built by the seed
 ./coff0 c0/coff.c0 coff1.s
 as coff1.s -o coff1.o
 ld coff1.o -o coff1
@@ -76,10 +76,11 @@ chmod +x smed</code></pre>
   write over its own running executable.<span class="sn"><label class="sn-marker" for="sn-start-2">†</label><input type="checkbox" id="sn-start-2" class="sn-toggle"><span class="sidenote">after step four you never need the C compiler, <code>as</code> or <code>ld</code> again. the test scripts still use them, the C compiler to rebuild the seed and binutils as the reference smed is compared against.</span></span>
 </p>
 
+<img class="perch perch-right" src="../crow/wave.svg" alt="" width="84" height="84">
 <h2 id="a-first-program"><span class="num">3</span>a first program</h2>
 <pre><code>// hello.c0
 int main() {
-    print("hello from c0\n");
+    print("hello from coff\n");
     return 0;
 }</code></pre>
 <pre><code>./coff1 hello.c0 hello.s
@@ -91,6 +92,7 @@ chmod +x hello
   writes a plain file, so setting the executable bit is up to you.
 </p>
 
+<img class="perch perch-left" src="../crow/ask.svg" alt="" width="84" height="84">
 <h2 id="usage"><span class="num">4</span>usage</h2>
 <pre><code>coff1 [--elf] [-I dir]... input.c0 output.s
 smed [-T linker.ld] [--base addr] [-m symbols.map] input.s [more.s ...] output</code></pre>
@@ -112,6 +114,7 @@ smed [-T linker.ld] [--base addr] [-m symbols.map] input.s [more.s ...] output</
   standard output, which is the form the test harness uses.
 </p>
 
+<img class="perch perch-right" src="../crow/done.svg" alt="" width="84" height="84">
 <h2 id="running-the-tests"><span class="num">5</span>running the tests</h2>
 <pre><code>./run_tests.sh         # the compiler suite, over 370 checks
 ./smed_tests.sh        # smed against binutils, then the suite with no GNU tool

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>coff · the c0 language</title>
-<meta name="description" content="reference for c0: its one type, statements, operators, layouts, includes and every builtin, as of coff v0.8.0.">
+<title>coff · the coff language</title>
+<meta name="description" content="reference for coff: its one type, statements, operators, layouts, includes and every builtin, as of coff v0.8.0.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -21,11 +21,9 @@
 <li><a href="../releases/index.html">releases</a>
 </li>
 <li class="group">reference</li>
-<li><a href="../language/index.html" aria-current="page">the c0 language</a>
+<li><a href="../language/index.html" aria-current="page">the coff language</a>
 </li>
-<li><a href="../compiler/index.html">the compiler</a>
-</li>
-<li><a href="../smed/index.html">smed, assembler and linker</a>
+<li><a href="../smed/index.html">assembler and linker</a>
 </li>
 </ul>
 <p class="side-foot">written by <a href="https://tavro.se">tavro</a><br>part of <a href="https://cofflang.github.io/moonshot-website/">moonshot</a><br>source on <a href="https://github.com/cofflang/coff">github</a></p>
@@ -33,16 +31,18 @@
 
 <main class="page">
 <p class="crumb"><a href="../index.html">coff</a> / language</p>
-<h1>the c0 language</h1>
+<h1>the coff language</h1>
+<img class="perch perch-right" src="../crow/one-type.svg" alt="" width="84" height="84">
 <h2 id="one-type"><span class="num">1</span>one type</h2>
 <p>
-  c0 has a single value type, <code>int</code>, a 64-bit signed integer.
+  coff has a single value type, <code>int</code>, a 64-bit signed integer.
   numbers, characters, truth values, addresses, strings and functions are all
   an <code>int</code>. a string literal is the address of its bytes, a function
   name used as a value is the address of the function and memory is reached by
   passing an address to a builtin. there is no unsigned type and no array type.<span class="sn"><label class="sn-marker" for="sn-language-1">†</label><input type="checkbox" id="sn-language-1" class="sn-toggle"><span class="sidenote">division is signed and rounds toward zero, so code that packs bits into a value keeps them where the sign bit cannot get in the way, or uses the shifts and masks instead of division.</span></span>
 </p>
 
+<img class="perch perch-left" src="../crow/language-a-program.svg" alt="" width="84" height="84">
 <h2 id="a-program"><span class="num">2</span>a program</h2>
 <p>
   a program is global variables, functions and declarations, in any order.
@@ -89,6 +89,7 @@ Point p = alloc(sizeof(Point));</code></pre>
   layout's name as its type, explained under layouts.
 </p>
 
+<img class="perch perch-right" src="../crow/statements.svg" alt="" width="84" height="84">
 <h2 id="statements"><span class="num">3</span>statements</h2>
 <h3>if</h3>
 <pre><code>if (condition) statement
@@ -131,7 +132,7 @@ x &amp;= 255;   x |= 1;   x ^= m;   x &lt;&lt;= 2;   x &gt;&gt;= 1;</code></pre>
   the right side runs. <code>b[f()] += 1</code> calls <code>f</code> one time.
   the address is also taken before the right side runs, the same as with a
   plain <code>=</code>. if the right side moves the block that a global base
-  points to, the store lands in the old block.<span class="sn"><label class="sn-marker" for="sn-language-1">†</label><input type="checkbox" id="sn-language-1" class="sn-toggle"><span class="sidenote">before v0.8.0 <code>b[f()] += 1</code> called <code>f</code> twice.</span></span>
+  points to, the store lands in the old block.<span class="sn"><label class="sn-marker" for="sn-language-2">†</label><input type="checkbox" id="sn-language-2" class="sn-toggle"><span class="sidenote">before v0.8.0 <code>b[f()] += 1</code> called <code>f</code> twice.</span></span>
 </p>
 <h3>two return values</h3>
 <pre><code>(int, int) divide(int a, int b) {
@@ -174,6 +175,7 @@ return a, b;</code></pre>
   braces groups statements wherever one is expected.
 </p>
 
+<img class="perch perch-left" src="../crow/operators.svg" alt="" width="84" height="84">
 <h2 id="operators"><span class="num">4</span>operators</h2>
 <p>
   the operators are C's and they bind the way C binds them, the odd parts
@@ -201,6 +203,7 @@ return a, b;</code></pre>
   <code>++</code>, no <code>?:</code> and no comma operator.
 </p>
 
+<img class="perch perch-right" src="../crow/literals.svg" alt="" width="84" height="84">
 <h2 id="literals-and-comments"><span class="num">5</span>literals and comments</h2>
 <p>
   integers in decimal or hex (<code>255</code>, <code>0xFF</code>), characters
@@ -212,9 +215,10 @@ return a, b;</code></pre>
   <code>//</code> starts a comment that runs to the end of the line.
 </p>
 
+<img class="perch perch-left" src="../crow/layouts.svg" alt="" width="84" height="84">
 <h2 id="layouts"><span class="num">6</span>layouts</h2>
 <p>
-  c0 has no structs. it has <code>layout</code>, which gives names to a run of
+  coff has no structs. it has <code>layout</code>, which gives names to a run of
   8-byte offsets, so <code>store64(e + 16, v)</code> can be written
   <code>e.vx = v</code>. a layout makes no new kind of value. everything is
   still an <code>int</code>. a field is a load or a store at an offset.
@@ -243,6 +247,7 @@ int main() {
   on.
 </p>
 
+<img class="perch perch-right" src="../crow/splitting.svg" alt="" width="84" height="84">
 <h2 id="splitting-a-program-up"><span class="num">7</span>splitting a program up</h2>
 <h3>include</h3>
 <pre><code>include "jenna.c0";</code></pre>
@@ -267,6 +272,7 @@ int main() {
   assembly. used as a value it is the symbol's address.
 </p>
 
+<img class="perch perch-left" src="../crow/functions.svg" alt="" width="84" height="84">
 <h2 id="functions-as-values"><span class="num">8</span>functions as values</h2>
 <p>
   a function's name without a call after it is its address. calling
@@ -281,9 +287,10 @@ int apply(int f, int v) { return f(v); }
 
 int main() { return apply(twice, 21); }</code></pre>
 
+<img class="perch perch-right" src="../crow/doubles.svg" alt="" width="84" height="84">
 <h2 id="doubles"><span class="num">9</span>doubles</h2>
 <p>
-  c0 has no floating-point type, so doubles come from a library, flyt, in
+  coff has no floating-point type, so doubles come from a library, flyt, in
   <code>lib/flyt.c0</code>. a double is an <code>int</code> holding the 64 bits
   of an IEEE 754 number. <code>include "flyt.c0";</code> with
   <code>-I lib</code> brings it in.
@@ -303,6 +310,7 @@ int n = f64_format(third, buf, 6);   // writes 0.333333 into buf</code></pre>
   doubles over about 49,000 cases.
 </p>
 
+<img class="perch perch-left" src="../crow/builtins.svg" alt="" width="84" height="84">
 <h2 id="builtins"><span class="num">10</span>builtins</h2>
 <p>
   there is no standard library. a small set of builtins covers what the

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>coff</title>
-<meta name="description" content="coff: the self-hosted compiler for c0, its assembler and linker smed, the language reference and the trusting-trust audit that holds the toolchain honest.">
+<meta name="description" content="coff: a small self-hosted systems language, its assembler and linker smed, the language reference and the trusting-trust audit that holds the toolchain honest.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -21,11 +21,9 @@
 <li><a href="releases/index.html">releases</a>
 </li>
 <li class="group">reference</li>
-<li><a href="language/index.html">the c0 language</a>
+<li><a href="language/index.html">the coff language</a>
 </li>
-<li><a href="compiler/index.html">the compiler</a>
-</li>
-<li><a href="smed/index.html">smed, assembler and linker</a>
+<li><a href="smed/index.html">assembler and linker</a>
 </li>
 </ul>
 <p class="side-foot">written by <a href="https://tavro.se">tavro</a><br>part of <a href="https://cofflang.github.io/moonshot-website/">moonshot</a><br>source on <a href="https://github.com/cofflang/coff">github</a></p>
@@ -34,29 +32,20 @@
 <main class="page">
 <h1>coff</h1>
 <p>
-  coff is a compiler for c0, a small systems language, written in c0 itself
-  and built so that every binary on the way from a readable seed to a running
-  program can be checked. c0 looks like a C with most of C taken away. it has
-  one type, the 64-bit integer, no standard library and nothing running
-  underneath a program except the operating system it asks things of. coff compiles it straight
-  to x86-64 assembly. smed, the assembler and linker that comes with it, turns
-  that into an executable. both are written in c0 and both build themselves,
-  so once the first copy exists no outside compiler, assembler or linker is
-  on the path from source to program.
+  coff is a small systems language, written in coff itself and built so that
+  every binary on the way from a readable seed to a running program can be
+  checked. it compiles straight to x86-64 assembly. smed, the assembler and
+  linker that comes with it, turns that into an executable. both are written
+  in coff and both build themselves, so once the first copy exists no outside
+  compiler, assembler or linker is on the path from source to program.
 </p>
 <pre><code>int main() {
-    print("hello from c0\n");
+    print("hello from coff\n");
     return 0;
 }</code></pre>
 <p>
-  the language exists to write <a href="https://cofflang.github.io/moonshot-website/">moonshot</a>, an operating
-  system built from close to nothing. it grows only when moonshot needs
-  something it cannot say yet. that keeps it small enough for one person to
-  hold in their head. it also keeps the compiler small enough to check, which
-  is the other half of the project. a compiler decides what actually runs, so
-  a compiler nobody can verify is a place a backdoor can live without ever
-  showing up in any source file. most of what is in the repository besides
-  the compiler is there to rule that out, or to say plainly where it cannot.
+  the language came into existence to write <a href="https://cofflang.github.io/moonshot-website/">moonshot</a>, an
+  operating system built from close to nothing.
 </p>
 </main>
 

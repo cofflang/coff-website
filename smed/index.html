@@ -21,11 +21,9 @@
 <li><a href="../releases/index.html">releases</a>
 </li>
 <li class="group">reference</li>
-<li><a href="../language/index.html">the c0 language</a>
+<li><a href="../language/index.html">the coff language</a>
 </li>
-<li><a href="../compiler/index.html">the compiler</a>
-</li>
-<li><a href="../smed/index.html" aria-current="page">smed, assembler and linker</a>
+<li><a href="../smed/index.html" aria-current="page">assembler and linker</a>
 </li>
 </ul>
 <p class="side-foot">written by <a href="https://tavro.se">tavro</a><br>part of <a href="https://cofflang.github.io/moonshot-website/">moonshot</a><br>source on <a href="https://github.com/cofflang/coff">github</a></p>
@@ -34,6 +32,7 @@
 <main class="page">
 <p class="crumb"><a href="../index.html">coff</a> / smed</p>
 <h1>smed</h1>
+<img class="perch perch-left" src="../crow/why.svg" alt="" width="84" height="84">
 <h2 id="why-it-exists"><span class="num">1</span>why it exists</h2>
 <p>
   coff writes assembly text. for a long time that text went to the system's
@@ -43,9 +42,10 @@
   compromised assembler sits underneath every compiler on the machine at once.
   so rather than keep verifying somebody else's tools, coff got its own.
   smed is one program that assembles and links. it is
-  written in c0, built by coff and builds both coff and itself.
+  written in coff, built by coff and builds both coff and itself.
 </p>
 
+<img class="perch perch-right" src="../crow/one-tool.svg" alt="" width="84" height="84">
 <h2 id="one-tool-not-two"><span class="num">2</span>one tool, not two</h2>
 <p>
   an assembler and a linker are usually separate programs with an object file
@@ -56,6 +56,7 @@
 </p>
 <pre><code>smed [-T linker.ld] [--base ADDR] [-m symbols.map] input.s [more.s ...] output</code></pre>
 
+<img class="perch perch-left" src="../crow/wide.svg" alt="" width="84" height="84">
 <h2 id="always-the-wide-form"><span class="num">3</span>always the wide form</h2>
 <p>
   a normal assembler starts each jump in its short form, finds out that some
@@ -67,6 +68,7 @@
   about two percent larger.
 </p>
 
+<img class="perch perch-right" src="../crow/smed-reads.svg" alt="" width="84" height="84">
 <h2 id="what-it-reads"><span class="num">4</span>what it reads</h2>
 <p>
   smed reads the dialect coff writes, intel syntax with the handful of
@@ -93,11 +95,12 @@
   marks, as moonshot does, never has a page that is both.
 </p>
 
+<img class="perch perch-left" src="../crow/checked.svg" alt="" width="84" height="84">
 <h2 id="how-it-is-checked"><span class="num">5</span>how it is checked</h2>
 <p>
   an assembler that is subtly wrong does not crash. it hands back a program
   that computes the wrong answer, so smed is compared rather than trusted.
-  <code>smed_tests.sh</code> assembles every c0 program in the tree twice,
+  <code>smed_tests.sh</code> assembles every coff program in the tree twice,
   once with smed and once with binutils. the two binaries have to agree on
   their exit code and on every byte they print. the compiler smed builds has
   to reproduce its own assembly byte for byte. when smed assembles itself the
@@ -112,9 +115,10 @@
   disagree at once.
 </p>
 
+<img class="perch perch-right" src="../crow/kernel.svg" alt="" width="84" height="84">
 <h2 id="the-kernel-as-a-test"><span class="num">6</span>the kernel as a test</h2>
 <p>
-  the corpus of c0 programs says nothing about instructions no c0 program
+  the corpus of coff programs says nothing about instructions no coff program
   emits, such as loading a descriptor table or the far jump into long mode.
   so when moonshot is checked out next to coff, its kernel is built twice from
   the very same sources, once by binutils and once by smed. the entry point,
